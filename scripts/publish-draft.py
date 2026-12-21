@@ -51,7 +51,7 @@ IMAGES = REPO / "static" / "img"
 POSTS = REPO / "content" / "posts"
 CATEGORIES = [
     "PostgreSQL案例", "PostgreSQL内功修炼", "PostgreSQL源码解析",
-    "PostgreSQL面试题", "论文解读", "读书笔记", "AIOps", "杂项",
+    "PostgreSQL面试题", "论文解读", "论文精读", "读书笔记", "AIOps", "杂项",
 ]
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FM_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
