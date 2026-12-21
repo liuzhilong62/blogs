@@ -1,5 +1,5 @@
 ---
-title: "外文译介：2027 年，AI 的 10 倍加速"
+title: "2027 年，AI 的 10 倍加速"
 slug: "ai-10x-acceleration-in-2027"
 date: 2026-12-22
 draft: false

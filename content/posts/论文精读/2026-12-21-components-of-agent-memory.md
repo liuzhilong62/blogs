@@ -1,5 +1,5 @@
 ---
-title: "外文译介：Agent 记忆的组成部分"
+title: "Agent 记忆的组成部分"
 slug: "components-of-agent-memory"
 date: 2026-12-21
 draft: false
