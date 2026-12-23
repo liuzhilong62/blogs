@@ -106,3 +106,14 @@ QwenPaw的细节见[长期记忆博客](https://qwenpaw.agentscope.io/blog/qwenp
 ## 结论
 
 这篇的贡献在于换了视角：agent memory从“prompt里的上下文”升级成“数据管理系统”。它给了四层架构、五类记忆、八个算子和三种文本存储加模型内存储；表2也说明，今天的系统强在抽取、更新和检索，弱在巩固、遗忘、反思。它适合当入门框架，别当结论；系统好不好，要去实验里看。
+
+## Reference
+
+- 论文：Guoliang Li, Jiaqi Tian, Xuanhe Zhou. Data Management for Agentic Memory: Foundations, Systems, and Challenges. PVLDB 19(12): 4888–4892, 2026. https://doi.org/10.14778/3827998.3828145
+- 代码：https://github.com/TsinghuaDatabaseGroup/AgenticMemory
+- 后续评测：Are We Ready For An Agent-Native Memory System? https://arxiv.org/abs/2606.24775
+- DSH 记忆 MCP：https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory.md
+- DSH session / compaction / skills：https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session ；https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction ；https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills
+- QwenPaw 长期记忆：https://qwenpaw.agentscope.io/blog/qwenpaw-long-term-memory/
+- QwenPaw PawGit：https://qwenpaw.agentscope.io/blog/paw-git/
+- QwenPaw AnalyticDB 长期记忆服务：https://www.alibabacloud.com/help/zh/analyticdb/analyticdb-for-postgresql/qwenpaw-integrates-with-the-long-term-memory-service

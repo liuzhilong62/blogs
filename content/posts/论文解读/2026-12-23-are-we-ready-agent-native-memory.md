@@ -99,3 +99,11 @@ RQ5看成本。图11里LightMem用3.67s/query拿48.3归一化效用，MemTree用
 这篇相当于把tutorial的R/S/Q/U框架拿去做了一次体检。结果是没有单一架构通吃，检索、更新、长程和成本各有瓶颈；结构要和负载瓶颈对齐，成本由维护范围决定。
 
 它给选型留下的是一组证据，排行榜说明不了全部。代码在github.com/OpenDataBox/MemoryData。Are we ready？作者没有给yes/no，数据给的是：还早。
+
+## Reference
+
+- 论文：Wei Zhou, Xuanhe Zhou, Shaokun Han, Hongming Xu, Guoliang Li, Zhiyu Li, Feiyu Xiong, Fan Wu. Are We Ready For An Agent-Native Memory System? arXiv:2606.24775, 2026. https://arxiv.org/abs/2606.24775
+- 代码与测试台：https://github.com/OpenDataBox/MemoryData
+- Taxonomy 仓库：https://github.com/OpenDataBox/awesome-agent-memory
+- Tutorial 解读：https://lastdba.com/2026/12/23/agentic-memory-data-management/
+- Tutorial 论文：https://doi.org/10.14778/3827998.3828145
