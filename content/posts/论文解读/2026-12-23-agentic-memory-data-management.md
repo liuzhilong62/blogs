@@ -8,10 +8,10 @@ description: "VLDB2026 tutorial精读：把agent memory当数据管理系统，�
 showHero: false
 englishVersion: "none"
 ---
-论文：[Data Management for Agentic Memory: Foundations, Systems, and Challenges](https://doi.org/10.14778/3827998.3828145)  
+论文：Data Management for Agentic Memory: Foundations, Systems, and Challenges [1]  
 作者：Guoliang Li、Jiaqi Tian、Xuanhe Zhou  
 会议：VLDB2026 tutorial，PVLDB 19(12): 4888–4892, 2026  
-artifact：https://github.com/TsinghuaDatabaseGroup/AgenticMemory
+artifact：GitHub [2]
 
 ## TL;DR
 
@@ -95,13 +95,13 @@ QwenPaw把流程做成了默认实现：Auto Memory在5个用户回合或compact
 
 对到tutorial，两个agent都覆盖了表示、存储、检索和部分更新。DSH把长期记忆外挂在MCP/插件上，QwenPaw把ReMe内置，还能接AnalyticDB的云端服务；它们和Mem0、Zep是生态交叉，没有替代关系：agent平台管自己的会话、文件和指令，专用服务管跨会话/跨用户、语义检索、冲突和时间版本。
 
-QwenPaw的细节见[长期记忆博客](https://qwenpaw.agentscope.io/blog/qwenpaw-long-term-memory/)、[PawGit博客](https://qwenpaw.agentscope.io/blog/paw-git/)、[AnalyticDB接入文档](https://www.alibabacloud.com/help/zh/analyticdb/analyticdb-for-postgresql/qwenpaw-integrates-with-the-long-term-memory-service)；DSH见[会话](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session)、[记忆MCP](https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory.md)。
+QwenPaw的细节见长期记忆[8]、PawGit[9]、AnalyticDB[10]；DSH见会话[5]、记忆MCP[4]。
 
 ## 边界
 
 这篇是5页的tutorial extended abstract，没有实验、benchmark和系统实现；给的是taxonomy和参考架构，没有性能结论。它也没有形式化语义：memory query、一致性、隔离、崩溃恢复、provenance都没定义；冲突检测靠规则或LLM，安全只覆盖Access Control/Privacy Protection，LLM成本没算。读写异步，fresh窗口没讨论；表2只表示功能有没有，不表示质量高低，分类也不完全互斥；开放问题只列了名字。
 
-它也不回答“哪个系统更好”。这件事得看同团队的另一篇[Are We Ready For An Agent-Native Memory System?](https://arxiv.org/abs/2606.24775)，用12个memory系统加2个baseline、5类负载、11个数据集做了端到端和组件评测。
+它也不回答“哪个系统更好”。这件事得看同团队的另一篇 Are We Ready For An Agent-Native Memory System? [3]，用12个memory系统加2个baseline、5类负载、11个数据集做了端到端和组件评测。
 
 ## 结论
 
@@ -109,11 +109,13 @@ QwenPaw的细节见[长期记忆博客](https://qwenpaw.agentscope.io/blog/qwenp
 
 ## Reference
 
-- 论文：Guoliang Li, Jiaqi Tian, Xuanhe Zhou. Data Management for Agentic Memory: Foundations, Systems, and Challenges. PVLDB 19(12): 4888–4892, 2026. https://doi.org/10.14778/3827998.3828145
-- 代码：https://github.com/TsinghuaDatabaseGroup/AgenticMemory
-- 后续评测：Are We Ready For An Agent-Native Memory System? https://arxiv.org/abs/2606.24775
-- DSH 记忆 MCP：https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory.md
-- DSH session / compaction / skills：https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session ；https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction ；https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills
-- QwenPaw 长期记忆：https://qwenpaw.agentscope.io/blog/qwenpaw-long-term-memory/
-- QwenPaw PawGit：https://qwenpaw.agentscope.io/blog/paw-git/
-- QwenPaw AnalyticDB 长期记忆服务：https://www.alibabacloud.com/help/zh/analyticdb/analyticdb-for-postgresql/qwenpaw-integrates-with-the-long-term-memory-service
+1. https://doi.org/10.14778/3827998.3828145
+2. https://github.com/TsinghuaDatabaseGroup/AgenticMemory
+3. https://arxiv.org/abs/2606.24775
+4. https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory.md
+5. https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session
+6. https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction
+7. https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills
+8. https://qwenpaw.agentscope.io/blog/qwenpaw-long-term-memory/
+9. https://qwenpaw.agentscope.io/blog/paw-git/
+10. https://www.alibabacloud.com/help/zh/analyticdb/analyticdb-for-postgresql/qwenpaw-integrates-with-the-long-term-memory-service
