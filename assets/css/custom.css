@@ -1,1 +1,6 @@
 /* ===== 自定义样式 ===== */
+
+/* 脚注：隐藏 Reference 下方的默认分隔线 */
+.footnotes hr {
+  display: none;
+}
