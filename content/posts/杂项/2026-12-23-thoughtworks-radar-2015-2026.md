@@ -1,16 +1,16 @@
 ---
-title: "AI占了技术雷达68%，Adopt环还留着不少老东西"
+title: "AI及其生态正在吞噬IT技术方向"
 slug: "thoughtworks-radar-2015-2026"
 date: 2026-12-23
 draft: false
 categories: [杂项]
 tags: ["AI", "ThoughtWorks", "技术雷达", "Adopt"]
-description: "技术雷达里的AI十年：68%之外，Adopt环还留着不少老东西。"
+description: "技术雷达2015-2026：AI占比68%，AI及其生态正在改写IT技术方向。"
 showHero: false
 ---
-最近翻ThoughtWorks的技术雷达，有个感觉很明显：AI条目越来越多。2026年11月那期，117条里80条和AI有关，68%。
+最近翻ThoughtWorks的技术雷达，有个感觉很明显：AI条目越来越多，我甚至一度怀疑这是AI技术雷达。2026年11月那期，117条里80条和AI有关，68%。
 
-68%不低。但我觉得更有意思的是Adopt环：11条里，真正AI原生的只有4条；把跟AI沾边的算进去，8条；还有3条跟AI没关系。
+68%不低。Adopt环里，AI原生只有4条；另外4条是跟AI沾边的老实践；还有3条跟AI没关系。
 
 雷达的环先说一下。Adopt是“我们强烈建议行业采用，而且自己项目里在用”，Trial是“值得试”，Assess是“值得看”，Caution是“小心”。Adopt最保守，也最小。
 
@@ -30,19 +30,9 @@ showHero: false
 
 2026年11月那期，Adopt环36%，Trial环67%，Assess环72%，Caution环90%。AI在Trial、Assess、Caution里已经很多了，Adopt只有三分之一。
 
-![2026年AI与非AI的环分布](/img/09_ring_distribution_ai_vs_nonai.webp)
-
-再看AI和非AI各自的环分布。AI条目里只有6%在Adopt，非AI是25%；AI有51%在Assess，非AI是37%。图里按条目的主要技术分；Mutation testing、Path-to-production mapping、Threat modeling、ODCS这四个跟AI沾边的，暂时算在非AI里。
-
 Adopt为什么低？我一开始也以为是因为AI还不成熟。后来发现，一半是定义问题。Adopt要的是生产验证，“值得关注”不够。AI工具变化太快，2026年4月那期ThoughtWorks自己讲评估困难：有些工具不到一个月大，术语还在扩散。Adopt环又小，2026年两期加起来28条，AI占9条；AI条目总共159条，只有9条进了Adopt。
 
-但这事儿有个坑。Adopt里主体不是AI的7条，有4条其实跟AI关系很大：Mutation testing是给AI写的代码和测试兜底的；Path-to-production mapping是因为agent写代码又火了；Threat modeling现在特别要管生成式AI那摊风险；ODCS是让AI agent也能读数据契约。把这4条算进去，Adopt是8/11，73%，不是4/11，36%。
-
-所以，“Adopt的AI占比低”只对“原生AI”成立。按“跟AI沾边”算，Adopt并不低。说白了，Adopt对AI收得慢；收进来的，不少还是跟AI沾边的老实践。
-
-![AI/ML在不同环中的占比](/img/07_ai_share_by_ring.webp)
-
-长期看，Adopt的AI占比从2015-2018年的0%升到2026年的32%，一直是最低的环。它在升，只是慢。
+另外，Adopt里还有4条跟AI沾边的老实践：Mutation testing、Path-to-production mapping、Threat modeling、ODCS。算进去是8/11，73%。这里不展开。
 
 ## 非AI还剩什么
 
