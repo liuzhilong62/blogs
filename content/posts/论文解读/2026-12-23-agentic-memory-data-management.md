@@ -1,7 +1,7 @@
 ---
 title: "论文解读：Data Management for Agentic Memory"
 slug: "agentic-memory-data-management"
-date: 2026-12-23
+date: 2026-12-23T15:33:00+08:00
 draft: false
 categories: [论文解读]
 description: "VLDB2026 tutorial精读：把agent memory当数据管理系统，讲四层架构、五类记忆、八个算子"
