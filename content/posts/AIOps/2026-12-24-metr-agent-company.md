@@ -1,5 +1,5 @@
 ---
-title: "图上4个研究者、1007个agent、75万条agent间消息：METR报告里的agent公司"
+title: "METR报告里的agent公司形态"
 slug: "metr-agent-company"
 date: 2026-12-24
 draft: false
