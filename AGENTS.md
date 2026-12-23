@@ -11,7 +11,7 @@
 - **托管**: GitHub Pages + Cloudflare CDN (橙色云 🧡)
 - **本地编辑**: Typora (macOS)，图片本地保存，不使用任何图床/上传器；发布用 `scripts/publish-draft.py`
 - **内容**: 80+ 篇 PostgreSQL 技术文章，中文写作
-- **多语言**: 2026-06 启用英文版 (lastdba.com/en/)。中文为默认语言，英文内容 `.en.md` 后缀。Cloudflare Worker 仅在首页 `/` 按 IP 跳转（非🇨🇳→ `/en/`），`/en/` 及子路径不拦截。
+- **多语言**: 2026-06启用英文版(lastdba.com/en/)。中文为默认语言，英文内容`.en.md`后缀。英文版按需维护，不要求每篇中文都有英文版；明确不提供英文版的文章用`englishVersion: "none"`标记。Cloudflare Worker仅在首页`/`按IP跳转（非🇨🇳→`/en/`），`/en/`及子路径不拦截。
 - **目录**: `/Users/liuzhilong62/Documents/01-mygithub/blogs`
 
 ## 目录结构
@@ -30,14 +30,15 @@ blogs/
 │   ├── about/index.md         # 关于页
 │   └── posts/
 │       ├── PostgreSQL案例/     # 22 篇
-│       ├── PostgreSQL内功修炼/  # 15 篇
+│       ├── PostgreSQL内功修炼/  # 16 篇
 │       ├── PostgreSQL源码解析/  # 5 篇
 │       ├── PostgreSQL面试题/    # 1 篇
-│       ├── 论文解读/            # 4 篇
+│       ├── 论文解读/            # 5 篇
+│       ├── 论文精读/            # 2 篇
 │       ├── 读书笔记/            # 15 篇
-│       ├── AIOps/              # 1 篇
-│   ├── 技术分享/            # 演讲/PPT 分享 (4 个)
-│       └── 杂项/               # 14 篇 (年终总结等)
+│       ├── AIOps/              # 2 篇
+│       ├── 技术分享/            # 演讲/PPT 分享 (6 个)
+│       └── 杂项/               # 18 篇 (年终总结等)
 ├── assets/
 │   ├── css/custom.css         # 自定义样式 (当前为空, 尽量不用)
 │   ├── icons/csdn.svg         # CSDN 自定义图标
@@ -56,6 +57,8 @@ blogs/
 └── AGENTS.md                  # 本文件
 ```
 
+目录里的篇数只是快照；中文篇数、英文篇数和`englishVersion: "none"`的数量以`/llms.txt`和`/en/llms.txt`为准。
+
 ## 核心命令
 
 ```bash
@@ -65,7 +68,7 @@ hugo server -D --bind 0.0.0.0 --port 1313
 # 构建 (CI 用 --minify, 本地可省略)
 hugo --minify
 
-# 创建新文章 (单文件格式, 与现有 78 篇一致)
+# 创建新文章 (单文件格式, 与现有文章一致)
 hugo new posts/PostgreSQL案例/my-new-post.md
 
 # 部署 (编辑完成后自动执行)
@@ -76,9 +79,9 @@ hugo --quiet && git add -A && git commit -m "描述" && git push
 
 ## 多语言发布工作流 (Multilingual Publishing)
 
-博客支持中英双语。中文为默认语言，英文内容使用 `.en.md` 后缀。
+博客支持中英双语。中文是默认语言，英文内容使用`.en.md`后缀。英文版按需维护，不要求每篇中文都有英文版。
 
-### 写新文章时同时发布中英文
+### 写新文章（需要英文版时）
 
 ```bash
 # 1. 创建中文文章
@@ -93,6 +96,8 @@ cat > content/posts/分类目录/slug.en.md
 hugo --quiet && git add -A && git commit -m "post: 标题" && git push
 ```
 
+不需要英文版的话，先在中文frontmatter加`englishVersion: "none"`，跳过第2步。
+
 ### 翻译已有中文文章
 
 ```bash
@@ -101,18 +106,37 @@ hugo --quiet && git add -A && git commit -m "post: 标题" && git push
 # Hugo 通过文件名 stem 自动关联两个版本
 ```
 
+翻译前先看中文frontmatter有没有`englishVersion: "none"`；有就跳过。
+
+### 中文独有文章（不提供英文版）
+
+明确不打算翻译的中文文章，在frontmatter加：
+
+```yaml
+englishVersion: "none"
+```
+
+规则：
+
+- 有这个标记的文章不要创建`.en.md`，不要算作待翻译、缺失或翻译进度。
+- `/llms.txt`会在文章行尾标“（中文独有，不提供英文版）”，中文文件头会给出中文篇数和这个标记的数量，英文`/en/llms.txt`给出英文篇数。
+- 没有这个标记、又找不到`.en.md`的中文文章，才算未翻译。遇到这种情况先确认，不要默认补英文版。
+- 以后真要补英文版，删掉`englishVersion`标记，再创建`.en.md`。
+
 ### 验证发布结果
 
 - **中文**: https://lastdba.com/2026/06/01/slug/
 - **英文**: https://lastdba.com/en/2026/06/01/slug/
-- **llms.txt 中文**: https://lastdba.com/llms.txt（81 篇）
-- **llms.txt 英文**: https://lastdba.com/en/llms.txt（63 篇）
+- **llms.txt 中文**: https://lastdba.com/llms.txt
+- **llms.txt 英文**: https://lastdba.com/en/llms.txt
+- 篇数看文件头；有`englishVersion: "none"`的文章会在行尾标注“中文独有，不提供英文版”。
 
 ### 注意事项
 
 - 中文 frontmatter 和英文 frontmatter 各写各的（title/description 各自语言）
 - `categories` 和 `tags` 在英文文章中必须使用英文翻译值，中文文章保留中文。Hugo taxonomy 按值分离，中英文各自有独立的分类体系。
 - 代码块、SQL、图片路径中英文版本完全一致，不要改动
+- 英文版不是必须的。不翻译的中文文章用`englishVersion: "none"`标记；不要把这些文章算作待翻译、缺失或翻译进度。
 - ~~英文文章末尾加 originally published 声明~~（已全部删除，不再需要）
 - **精选文章 (featured)**: 配置在 `languages.zh.yaml` / `languages.en.yaml` 的 `params.homepage.featuredArticles`，**不在**共享 `params.yaml` 中。中英文各写各的标题，保持两边文章对应一致。Hugo 按语言自动选用对应列表。
 
@@ -252,6 +276,7 @@ showHero: false
 | `layouts/index.llmsfull.txt` | **AI agent 全文** — 全站 Markdown 原文，供 agent 一次性摄入 |
 | `layouts/_default/_markup/render-image.html` | **历史图片路径兼容** — 旧 raw GitHub URL → `/img/`, `../../../static/` → `/img/`；新文章直接写 `/img/` |
 | `layouts/partials/custom-head.html` | favicon 多重声明 (覆盖 Blowfish 默认鱼图标) |
+| `layouts/partials/extend-head-uncached.html` | 给标记为`englishVersion: "none"`的页面输出`<meta name="englishVersion" content="none">`，供agent读取 |
 | `layouts/partials/article-link/card.html` | 首页文章卡片 — 用 `description` 替代自动摘要 |
 | `layouts/partials/article-link/simple.html` | 分类页文章列表 — 用 `description` 替代自动摘要 |
 | `layouts/partials/home/profile.html` | 首页 profile 区域 (可能有定制) |

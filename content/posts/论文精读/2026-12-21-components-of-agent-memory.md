@@ -7,6 +7,7 @@ categories: [论文精读]
 tags: ["外文译介", "Agent Memory", "Anthropic", "Claude"]
 description: "Anthropic工程团队全文翻译：Claude如何用dreaming整理记忆、构建wiki、决定什么值得记"
 showHero: false
+englishVersion: "none"
 ---
 > 原文链接：https://www.anthropic.com/research/components-of-agent-memory  
 > 译者按：全文翻译。这是Anthropic工程团队2026年11月6日的一篇实践总结。它把Claude记忆相关的结构分成四层：transcripts（会话日志）、memory notes（记忆笔记）、memory representations（记忆表示，比如wiki）、injected context（每次会话加载的上下文）。贯穿全文的是dreaming：利用交互之间的空闲算力，在后台整理记忆。这些概念并非全部由Anthropic首创，日志、笔记、上下文注入在不少agent harness里也能看到类似设计，但这篇文章写得很好，所以推荐。

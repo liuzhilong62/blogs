@@ -6,6 +6,7 @@ draft: false
 categories: [论文解读]
 description: "VLDB2026 tutorial精读：把agent memory当数据管理系统，讲四层架构、五类记忆、八个算子"
 showHero: false
+englishVersion: "none"
 ---
 论文：[Data Management for Agentic Memory: Foundations, Systems, and Challenges](https://doi.org/10.14778/3827998.3828145)  
 作者：Guoliang Li、Jiaqi Tian、Xuanhe Zhou  

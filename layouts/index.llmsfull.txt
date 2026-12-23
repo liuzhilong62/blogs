@@ -1,11 +1,12 @@
 {{- /* llms-full.txt — full raw markdown for AI agents */ -}}
-{{- $all := where .Site.Pages "Section" "posts" }}
+{{- $all := where (where .Site.Pages "Section" "posts") "Kind" "page" }}
 {{- $posts := where $all "Language.Lang" .Language.Lang }}
+{{- $noEn := where $posts "Params.englishVersion" "none" }}
 {{- if eq .Language.Lang "zh" }}
 # {{ .Site.Title }}
 
 > {{ .Site.Params.description | default "PostgreSQL DBA 技术博客" }}
-> 共 {{ len $posts }} 篇文章
+> 共{{ len $posts }}篇文章{{ if gt (len $noEn) 0 }}；其中{{ len $noEn }}篇为中文独有，不提供英文版（frontmatter标记`englishVersion: "none"`），不要生成英文版{{ end }}
 > 生成时间：{{ now.Format "2006-01-02 15:04:05" }}
 
 ---
@@ -17,7 +18,7 @@
 > {{ .Description }}
 {{- end }}
 
-> 发布于 {{ .Date.Format "2006-01-02" }}{{ with .Lastmod }} · 更新于 {{ .Format "2006-01-02" }}{{ end }}{{ with .ReadingTime }} · 阅读约 {{ . }} 分钟{{ end }}
+> 发布于 {{ .Date.Format "2006-01-02" }}{{ with .Lastmod }} · 更新于 {{ .Format "2006-01-02" }}{{ end }}{{ with .ReadingTime }} · 阅读约 {{ . }} 分钟{{ end }}{{ if eq .Params.englishVersion "none" }} · 中文独有，不提供英文版{{ end }}
 
 {{ .RawContent }}
 
@@ -30,6 +31,7 @@
 
 > {{ .Site.Params.description | default "PostgreSQL DBA technical blog" }}
 > {{ len $posts }} articles
+> Some Chinese articles are intentionally Chinese-only and have no English version; they are marked `englishVersion: "none"` in frontmatter. Do not count the difference between the Chinese and English article totals as missing translations.
 > Generated: {{ now.Format "2006-01-02 15:04:05" }}
 
 ---

@@ -7,6 +7,7 @@ categories: [论文精读]
 tags: ["外文译介", "AI", "Elad Gil", "agentic", "RSI"]
 description: "Elad Gil谈2027：能力指数增长，传播和部署却是线性的，agentic swarm将改变公司"
 showHero: false
+englishVersion: "none"
 ---
 > 原文标题：AI 10X acceleration in 2027
 > 作者：Elad Gil（@eladgil）

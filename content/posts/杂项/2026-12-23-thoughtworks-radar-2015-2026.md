@@ -7,6 +7,7 @@ categories: [杂项]
 tags: ["AI", "ThoughtWorks", "技术雷达", "Adopt"]
 description: "技术雷达2015-2026：AI占比68%，AI及其生态正在改写IT技术方向。"
 showHero: false
+englishVersion: "none"
 ---
 最近翻ThoughtWorks的技术雷达，有个感觉很明显：AI条目越来越多，我甚至一度怀疑这是AI技术雷达。2026年11月那期，117条里80条和AI有关，68%。
 
