@@ -7,15 +7,15 @@ categories: [论文解读]
 description: "12个memory系统、5类负载、11个数据集的系统评测：没有单一架构通吃，检索、更新、长程和成本各有瓶颈"
 showHero: false
 ---
-论文：[Are We Ready For An Agent-Native Memory System?](https://arxiv.org/abs/2606.24775)  
+论文：Are We Ready For An Agent-Native Memory System? [^1]  
 作者：Wei Zhou、Xuanhe Zhou、Shaokun Han、Hongming Xu、Guoliang Li、Zhiyu Li、Feiyu Xiong、Fan Wu  
 出处：arXiv:2606.24775v1，2026-06-23  
-artifact：https://github.com/OpenDataBox/MemoryData  
-相关：[上一篇tutorial解读](https://lastdba.com/2026/12/23/agentic-memory-data-management/)
+artifact：GitHub [^2]  
+相关：上一篇tutorial解读 [^3]
 
 ## TL;DR
 
-这篇是2026年6月的arXiv预印本，14页，评测论文。它和上一篇VLDB2026 tutorial同一条线：tutorial给R/S/Q/U四模块框架，这篇把12个memory系统加2个baseline放到5类负载、11个数据集上跑，回答“现在的agent memory到底行不行”。答案偏保守：没有单一架构通吃；检索、更新、长程稳定和成本各有瓶颈，成本主要由维护范围决定。
+这篇是2026年6月的arXiv预印本，14页，评测论文。它和上一篇VLDB2026 tutorial[^4]同一条线：tutorial给R/S/Q/U四模块框架，这篇把12个memory系统加2个baseline放到5类负载、11个数据集上跑，回答“现在的agent memory到底行不行”。答案偏保守：没有单一架构通吃；检索、更新、长程稳定和成本各有瓶颈，成本主要由维护范围决定。
 
 ## 提出了什么问题，要解决什么
 
@@ -29,7 +29,7 @@ artifact：https://github.com/OpenDataBox/MemoryData
 
 ## 它怎么做的
 
-表1把14个系统放到同一个分类里。Category按表示分三族：Sequential Context、Structural Topological、Multi-Paradigm Hybrid；Method是系统名；表头就是R/S/Q/U，每格是它在这个模块上的**实现方式**。主评测跑12个系统加2个baseline（Long Context、Embedding RAG）；MEM1和Mem0g只在taxonomy里。12个系统里既有Mem0、Zep、Letta、Cognee、MemOS这些产品/框架，也有MemoChat、MemAgent、MemTree、LightMem、SimpleMem、MemoryOS、A-MEM这些研究系统。
+表1把14个系统放到同一个分类里[^5]。Category按表示分三族：Sequential Context、Structural Topological、Multi-Paradigm Hybrid；Method是系统名；表头就是R/S/Q/U，每格是它在这个模块上的**实现方式**。主评测跑12个系统加2个baseline（Long Context、Embedding RAG）；MEM1和Mem0g只在taxonomy里。12个系统里既有Mem0、Zep、Letta、Cognee、MemOS这些产品/框架，也有MemoChat、MemAgent、MemTree、LightMem、SimpleMem、MemoryOS、A-MEM这些研究系统。
 
 ![表1](/img/are-ready-table1.webp)
 
@@ -98,12 +98,12 @@ RQ5看成本。图11里LightMem用3.67s/query拿48.3归一化效用，MemTree用
 
 这篇相当于把tutorial的R/S/Q/U框架拿去做了一次体检。结果是没有单一架构通吃，检索、更新、长程和成本各有瓶颈；结构要和负载瓶颈对齐，成本由维护范围决定。
 
-它给选型留下的是一组证据，排行榜说明不了全部。代码在github.com/OpenDataBox/MemoryData。Are we ready？作者没有给yes/no，数据给的是：还早。
+它给选型留下的是一组证据，排行榜说明不了全部。代码在 GitHub。Are we ready？作者没有给yes/no，数据给的是：还早。
 
 ## Reference
 
-- 论文：Wei Zhou, Xuanhe Zhou, Shaokun Han, Hongming Xu, Guoliang Li, Zhiyu Li, Feiyu Xiong, Fan Wu. Are We Ready For An Agent-Native Memory System? arXiv:2606.24775, 2026. https://arxiv.org/abs/2606.24775
-- 代码与测试台：https://github.com/OpenDataBox/MemoryData
-- Taxonomy 仓库：https://github.com/OpenDataBox/awesome-agent-memory
-- Tutorial 解读：https://lastdba.com/2026/12/23/agentic-memory-data-management/
-- Tutorial 论文：https://doi.org/10.14778/3827998.3828145
+[^1]: https://arxiv.org/abs/2606.24775
+[^2]: https://github.com/OpenDataBox/MemoryData
+[^3]: https://lastdba.com/2026/12/23/agentic-memory-data-management/
+[^4]: https://doi.org/10.14778/3827998.3828145
+[^5]: https://github.com/OpenDataBox/awesome-agent-memory
