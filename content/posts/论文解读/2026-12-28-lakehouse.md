@@ -1,5 +1,5 @@
 ---
-title: "论文解读：Lakehouse"
+title: "论文解读：Lakehouse(Databricks)"
 slug: "lakehouse"
 date: 2026-12-28T01:04:25+08:00
 draft: false
