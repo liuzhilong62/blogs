@@ -1,5 +1,5 @@
 ---
-title: "论文解读：Photon"
+title: "论文解读：Photon(Databricks)"
 slug: "photon-query-engine"
 date: 2026-12-28
 draft: false
