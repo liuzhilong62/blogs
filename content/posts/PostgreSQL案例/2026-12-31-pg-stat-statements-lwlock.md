@@ -1,5 +1,5 @@
 ---
-title: "PostgreSQL探活阻塞案例分析：pg_stat_statements文本膨胀与锁等待"
+title: "案例：LWLock:pg_stat_statements导致数据库hang"
 slug: "pg-stat-statements-lwlock"
 date: 2026-12-31
 draft: false
