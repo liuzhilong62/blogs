@@ -1920,7 +1920,7 @@ lzldb=> select count(*) from t1;  --只抓这个看看
 
 ```sql
 15:51:34.828820 IP (tos 0x0, ttl 64, id 29027, offset 0, flags [DF], proto TCP (6), length 82)
-    172.18.10.85.37240 > 172.18.10.85.postgres: Flags [P.], cksum 0x6d13 (incorrect -> 0x57c6), seq 1091052893:1091052923, ack 3014367256, win 350, options [nop,nop,TS val 92480460 ecr 92427582], length 30
+    192.0.2.10.37240 > 192.0.2.10.postgres: Flags [P.], cksum 0x6d13 (incorrect -> 0x57c6), seq 1091052893:1091052923, ack 3014367256, win 350, options [nop,nop,TS val 92480460 ecr 92427582], length 30
         0x0000:  4500 0052 7163 4000 4006 5c74 ac12 0a55  E..Rqc@.@.\t...U
         0x0010:  ac12 0a55 9178 1538 4108 255d b3ab 9818  ...U.x.8A.%]....
         0x0020:  8018 015e 6d13 0000 0101 080a 0583 23cc  ...^m.........#.
@@ -1928,7 +1928,7 @@ lzldb=> select count(*) from t1;  --只抓这个看看
         0x0040:  636f 756e 7428 2a29 2066 726f 6d20 7431  count(*).from.t1
         0x0050:  3b00                                     ;.
 15:51:34.830090 IP (tos 0x0, ttl 64, id 49370, offset 0, flags [DF], proto TCP (6), length 115)
-    172.18.10.85.postgres > 172.18.10.85.37240: Flags [P.], cksum 0x6d34 (incorrect -> 0x6e5c), seq 3014367256:3014367319, ack 1091052923, win 342, options [nop,nop,TS val 92480461 ecr 92480460], length 63
+    192.0.2.10.postgres > 192.0.2.10.37240: Flags [P.], cksum 0x6d34 (incorrect -> 0x6e5c), seq 3014367256:3014367319, ack 1091052923, win 342, options [nop,nop,TS val 92480461 ecr 92480460], length 63
         0x0000:  4500 0073 c0da 4000 4006 0cdc ac12 0a55  E..s..@.@......U
         0x0010:  ac12 0a55 1538 9178 b3ab 9818 4108 257b  ...U.8.x....A.%{
         0x0020:  8018 0156 6d34 0000 0101 080a 0583 23cd  ...Vm4........#.
@@ -1938,7 +1938,7 @@ lzldb=> select count(*) from t1;  --只抓这个看看
         0x0060:  0000 000d 5345 4c45 4354 2031 005a 0000  ....SELECT.1.Z..
         0x0070:  0005 49                                  ..I
 15:51:34.830098 IP (tos 0x0, ttl 64, id 29028, offset 0, flags [DF], proto TCP (6), length 52)
-    172.18.10.85.37240 > 172.18.10.85.postgres: Flags [.], cksum 0x6cf5 (incorrect -> 0x5cb9), seq 1091052923, ack 3014367319, win 350, options [nop,nop,TS val 92480461 ecr 92480461], length 0
+    192.0.2.10.37240 > 192.0.2.10.postgres: Flags [.], cksum 0x6cf5 (incorrect -> 0x5cb9), seq 1091052923, ack 3014367319, win 350, options [nop,nop,TS val 92480461 ecr 92480461], length 0
         0x0000:  4500 0034 7164 4000 4006 5c91 ac12 0a55  E..4qd@.@.\....U
         0x0010:  ac12 0a55 9178 1538 4108 257b b3ab 9857  ...U.x.8A.%{...W
         0x0020:  8010 015e 6cf5 0000 0101 080a 0583 23cd  ...^l.........#.
@@ -1961,7 +1961,7 @@ lzldb=> select count(*) from t1;  --只抓这个看看
 窗口2：
 
 ```sql
-[postgres@iZ2vcdugd3f2h0t7x20pqmZ data]$ psql -h 172.18.10.85  -p 5432 -d lzldb -U lzl  --步骤1，连接 
+[postgres@host1 data]$ psql -h 192.0.2.10  -p 5432 -d lzldb -U lzl  --步骤1，连接 
 Password for user lzl:    --步骤2，输入密码
 lzldb=> select count(*) from t1;  --步骤3，查个SQL
  count 

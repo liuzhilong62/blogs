@@ -19,7 +19,7 @@ Before PostgreSQL 9.0, PostgreSQL could only transfer WAL logs one at a time (lo
 **startup**: The standby instance recovery process. It replays WAL logs on the standby database.
 
 ```bash
-pg       16776 14632  0 13:33 ?        00:00:00 postgres: wal sender process lzl 172.17.100.150(13338) streaming 0/3002D30
+pg       16776 14632  0 13:33 ?        00:00:00 postgres: wal sender process lzl 192.0.2.10(13338) streaming 0/3002D30
 
 pg       16775 15329  0 13:33 ?        00:00:00 postgres: wal receiver process   streaming 0/3002D30
 pg       15330 15329  0 10:26 ?        00:00:00 postgres: startup process   recovering 000000010000000000000003
@@ -69,8 +69,8 @@ Using trigger_file for primary-standby switchover (pg_ctl promote has the same e
 
 **Failover Example:**
 Environment:
-Primary	172.17.100.150	5432
-Standby	172.17.100.150	5433
+Primary	192.0.2.10	5432
+Standby	192.0.2.10	5433
 
 **1. Configure trigger_file in standby recovery.conf**
 ```shell
@@ -109,7 +109,7 @@ Configure the new standby's recovery.conf file. You can directly copy from the o
 ```shell
 vi $new_standby/recover.conf
 standby_mode = on
-primary_conninfo = 'host=172.17.100.150 port=5433 user=lzl password=lzl'
+primary_conninfo = 'host=192.0.2.10 port=5433 user=lzl password=<password>'
 recovery_target_timeline = 'latest'
 ```
 Configure postgres.conf, write hot_standby = on to enable queries on the standby
@@ -131,7 +131,7 @@ pid              | 24766
 usesysid         | 16384
 usename          | lzl
 application_name | walreceiver
-client_addr      | 172.17.100.150
+client_addr      | 192.0.2.10
 client_hostname  | 
 client_port      | 47345
 backend_start    | 2021-07-30 07:44:05.582546+00
@@ -166,7 +166,7 @@ However, replication slots may cause the primary to never delete WAL (e.g., if t
 `ERROR: requested WAL segment xxxx has already been removed`
 At this point the standby can only hope for archives; otherwise, it must be rebuilt.
 **primary_slot_name**: Sets the slot name, indicating that the PostgreSQL primary-standby setup uses replication slots. So enabling PostgreSQL replication slots requires at least the following configuration:
-primary_conninfo = 'host=172.17.100.150 port=5433 user=lzl password=lzl'
+primary_conninfo = 'host=192.0.2.10 port=5433 user=lzl password=<password>'
 primary_slot_name = 'pg_slot_lzl'
 **max_replication_slots**: The maximum number of replication slots. Takes effect upon restart. If there aren't enough replication slots, the standby will fail to start. This value should be set relatively high. In PostgreSQL versions below 9.6, the default is 0; in PostgreSQL 10 and above, it's 10.
 
@@ -274,7 +274,7 @@ As discussed earlier, 5 modes, each with pros and cons.
 
 **Standby Parameters**
 **hot_standby**: on enables standby read-only queries.
-**primary_conninfo**: The connection string for the standby to connect to the primary. E.g., primary_conninfo = 'host=172.17.100.150 port=5432 user=lzl password=lzl'.
+**primary_conninfo**: The connection string for the standby to connect to the primary. E.g., primary_conninfo = 'host=192.0.2.10 port=5432 user=lzl password=<password>'.
 **trigger_file/promote_trigger_file**: The trigger file for activating the standby. Before PostgreSQL 12 it's called trigger_file; PostgreSQL 12 and later use promote_trigger_file.
 Both trigger_file and pg_ctl promote can activate the standby with a single command, as demonstrated earlier.
 **wal_receiver_create_temp_slot**: When there is no slot, temporarily create one (named after primary_slot_name). Default is off.

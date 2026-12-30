@@ -165,10 +165,10 @@ InstallDir=/ogg
 Driver=/ogg/lib/GGpsql25.so
 Description=DataDirect 7.1 PostgreSQL Wire Protocol
 Database=test
-HostName=192.168.1.112
+HostName=192.0.2.10
 PortNumber=5432
 LogonID=postgres
-Password=postgres
+Password=<password>
 ```
 
 
@@ -176,8 +176,8 @@ Password=postgres
 ```shell
 [postgres@node1 ~]$ cd /ogg
 [postgres@node1 ogg]$ ./ggsci
---dblogin sourcedb pgdsn userid pg, password 123456
-GGSCI (node1) 1> dblogin sourcedb pgdsn userid postgres, password postgres
+--dblogin sourcedb pgdsn userid pg, password <password>
+GGSCI (node1) 1> dblogin sourcedb pgdsn userid postgres, password <password>
 2020-07-22 03:10:44 INFO  OGG-03036 Database character set identified as UTF-8. Locale: en_US.UTF-8.
 2020-07-22 03:10:44 INFO  OGG-03037 Session character set identified as UTF-8.
 Successfully logged into database.
@@ -189,7 +189,7 @@ GGSCI (node1 as postgres@pgdsn) 2>
 
 源端：
 ```shell
-GGSCI (node1) 3> dblogin sourcedb pgdsn userid postgres, password postgres
+GGSCI (node1) 3> dblogin sourcedb pgdsn userid postgres, password <password>
 2020-07-22 03:21:01 INFO  OGG-03036 Database character set identified as UTF-8. Locale: en_US.UTF-8.
 2020-07-22 03:21:01 INFO  OGG-03037 Session character set identified as UTF-8.
 Successfully logged into database.
@@ -231,7 +231,7 @@ SETENV ( PGCLIENTENCODING = "UTF8" )
 ```shell
  extract pump_pg
  SETENV (ODBCINI="/home/pg/odbc.ini" )
- RMTHOST 172.17.100.150, MGRPORT 7809, compress
+ RMTHOST 192.0.2.10, MGRPORT 7809, compress
  numfiles 10000
  RMTTRAIL ./dirdat/rt
  TABLE PUBLIC.TAB1;
@@ -352,7 +352,7 @@ start mgr
 ```
 #### 21 目标端配置复制进程
 ```shell
-GGSCI (node2) 8> dblogin userid goldengate@127.0.0.1:1521/oralzl,password 123456
+GGSCI (node2) 8> dblogin userid goldengate@127.0.0.1:1521/oralzl,password <password>
 GGSCI (node2 as postgres@pgdsn) 9> add checkpointtable goldengate.chkt
 Successfully created checkpoint table public.chkt.
 ```

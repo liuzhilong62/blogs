@@ -253,7 +253,7 @@ UPDATE public.tdecoder222 SET a = 200, b = 'lzlupdate' WHERE a = 200;
 
 - HBA access restrictions, allowing downstream to access the database using the replication user.
 
-`host  lzldb  user1  172.17.100.150/32    md5`
+`host  lzldb  user1  192.0.2.10/32    md5`
 
 - For the publish-subscribe model, CREATE permission on the database or superuser permission is needed.
 
@@ -344,8 +344,8 @@ Using a dedicated replication user replicate1, create a publication and subscrip
 
 | `Role` | `Host IP` | `Port` | `Database` | `Schema` | `Table` | `Replication User` | `Version` |
 | ---------- | ---------------- | ------ | ------- | -------- | ------- | ------------ | ------ |
-| `Publisher` | `172.17.100.150` | `5410` | `lzldb` | `public` | `trep1` | `replicate1` | `pg13` |
-| `Subscriber` | `172.17.100.150` | `5412` | `lzlbd` | `public` | `trep1` | `replicate1` | `pg13` |
+| `Publisher` | `192.0.2.10` | `5410` | `lzldb` | `public` | `trep1` | `replicate1` | `pg13` |
+| `Subscriber` | `192.0.2.10` | `5412` | `lzlbd` | `public` | `trep1` | `replicate1` | `pg13` |
 
 ### Creating the Publication
 
@@ -356,7 +356,7 @@ wal_level=logical
 
 # Modify pg_hba.conf file, takes effect after reload
 
-host    lzldb    replicate1  172.17.100.150/32        md5
+host    lzldb    replicate1  192.0.2.10/32        md5
 
 -- Create replication user and grant privileges
 
@@ -400,7 +400,7 @@ create table trep1(a int primary key,b char(10));
 
 CREATE SUBSCRIPTION sub_test
 
-CONNECTION 'host=172.17.100.150 port=5410 dbname=lzldb user=replicate1 password=replicate1'
+CONNECTION 'host=192.0.2.10 port=5410 dbname=lzldb user=replicate1 password=<password>'
 
 PUBLICATION pub_lzl1;
 
@@ -409,7 +409,7 @@ lzlbd=# select * from pg_subscription; -- View subscription. \dRs or pg_subscrip
   oid  | subdbid | subname  | subowner | subenabled |                                 subconninfo                                   | subslotname | subsynccommit | subpublications 
 
 -------|---------|----------|----------|------------|--------------------------------------------------------------------------------|-------------|---------------+-----------------
- 16394 |  16384 | sub_test |       10 | t          | host=172.17.100.150 port=5410 dbname=lzldb user=replicate1 password=replicate1 | sub_test    | off           | {pub_lzl1}
+ 16394 |  16384 | sub_test |       10 | t          | host=192.0.2.10 port=5410 dbname=lzldb user=replicate1 password=<password> | sub_test    | off           | {pub_lzl1}
 
 lzlbd=# select * from trep1; -- Verify existing data has been synchronized
 

@@ -148,7 +148,7 @@ redis-cli测试，redis server端下线监听ip。
 
 ```shell
 #term1:
-r -h 30.181.15.96 -p 17742 -a 1qaz@WSX
+r -h 30.181.15.96 -p 17742 -a <redis-password>
 sudo tcpdump host 30.181.48.7 and port 54854 -n -vv   
 #term2:
 sudo tcpdump host 30.181.48.7 and port 54854 -n -vv   
@@ -351,7 +351,6 @@ net.ipv4.tcp_keepalive_probes = 9      # 探测 9 次失败后断开
 
 - <https://raw.githubusercontent.com/redis/redis/refs/heads/4.0/src/redis-cli.c>
 - <https://redisson.pro/docs/configuration/>
-- <https://docs.paic.com.cn/#/post/57844638>
 - <https://support.huaweicloud.com/intl/en-us/dcs_faq/dcs-faq-211230001.html>
 - <https://howtodoinjava.com/spring-data/spring-boot-redis-with-lettuce-jedis/>
 - <https://github.com/redis/lettuce/wiki/Connection-Pooling>

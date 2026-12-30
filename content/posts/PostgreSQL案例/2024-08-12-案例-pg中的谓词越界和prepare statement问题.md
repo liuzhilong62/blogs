@@ -71,7 +71,7 @@ most_common_freqs      | {0.0481,0.047766667,0.0466,0.0449,0.0441,0.043833334,0.
 因为是统计信息过旧问题，手动收集统计信息理应解决这个问题，实际上收集了以后业务sql还是慢。
 analyze了以后，手动explain analyze 执行计划却是正确的。
 说明analyze应该是有用的，但是没有影响到业务会话。由于sql执行用的是长会话，怀疑jdbc中使用prepare statement缓存执行计划（[jdbc prepare statement](https://jenkov.com/tutorials/jdbc/preparedstatement.html#:~:text=JDBC%20PreparedStatement%201%20Creating%20a%20PreparedStatement%20Before%20you,Reusing%20a%20PreparedStatement%20...%205%20PreparedStatement%20Performance%20)）。
-而prepare statement在pg13（rasesql 1.3）中，收集统计信息不会失效，只能通过重连会话的方式重写解析。
+而prepare statement在pg13（rasesql）中，收集统计信息不会失效，只能通过重连会话的方式重写解析。
 prepare statement会生产一个通用执行计划（generic plan），由于统计信息不准确，通用执行计划跟传参执行计划一样，可以选择错误的索引
 
 

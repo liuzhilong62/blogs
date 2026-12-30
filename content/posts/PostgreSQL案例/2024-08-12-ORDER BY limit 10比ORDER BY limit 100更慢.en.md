@@ -141,7 +141,7 @@ The estimated cost is low, but the actual scan touches many index rows. First, c
 Table statistics:
 
 ```
-[postgres@cnsz381785:7169/(rasesql)phmamp][10-30.15:01:26]M=#  select relpages,reltuples::bigint from pg_class where relname='tablelzl1';
+[postgres@host1:7169/(rasesql)db1][10-30.15:01:26]M=#  select relpages,reltuples::bigint from pg_class where relname='tablelzl1';
  relpages | reltuples 
 ----------+-----------
     91172 |   2280874 -- roughly matches actual count
@@ -150,7 +150,7 @@ Table statistics:
 Column statistics:
 
 ```
-[phmampopr@cnsz381785:7169/(rasesql)phmamp][10-27.17:08:48]M=>  select * from pg_stats where tablename='tablelzl1' and attname='column2';
+[db1opr@host1:7169/(rasesql)db1][10-27.17:08:48]M=>  select * from pg_stats where tablename='tablelzl1' and attname='column2';
 -[ RECORD 1 ]----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 schemaname             | public
 tablename              | tablelzl1
@@ -171,7 +171,7 @@ elem_count_histogram   | [null]
 The value `applyno20231112` happens to be the top `most_common_vals`, with an estimated frequency of 0.0005. Multiplying: 2,280,874 Ã— 0.0005 = 1,140, which is close to the real count of 1,232.
 
 ```
-[postgres@cnsz381785:7169/(rasesql)phmamp][10-30.15:05:28]M=# select count(*) from tablelzl1 where column2 = 'applyno20231112';
+[postgres@host1:7169/(rasesql)db1][10-30.15:05:28]M=# select count(*) from tablelzl1 where column2 = 'applyno20231112';
  count 
 -------
   1232
@@ -248,7 +248,7 @@ From the analysis above, the PostgreSQL execution plan's cost looks unbalanced â
 Let's run an experiment: a table containing only rows where `colname='x'`, comparing how PostgreSQL and Oracle calculate costs:
 
 ```
-[postgres@cnsz381785:7169/(rasesql)dbmgr][10-31.14:32:19]M=# explain select * from testlzl where col1='x' limit 1;
+[postgres@host1:7169/(rasesql)dbmgr][10-31.14:32:19]M=# explain select * from testlzl where col1='x' limit 1;
                               QUERY PLAN                               
 -----------------------------------------------------------------------
  Limit  (cost=0.00..0.02 rows=1 width=2)
@@ -257,7 +257,7 @@ Let's run an experiment: a table containing only rows where `colname='x'`, compa
 ```
 
 ```
-[postgres@cnsz381785:7169/(rasesql)dbmgr][10-31.14:32:30]M=# explain select * from testlzl where col1='xx' limit 1;
+[postgres@host1:7169/(rasesql)dbmgr][10-31.14:32:30]M=# explain select * from testlzl where col1='xx' limit 1;
                            QUERY PLAN                            
 -----------------------------------------------------------------
  Limit  (cost=0.00..17747.20 rows=1 width=2)

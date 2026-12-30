@@ -7,9 +7,9 @@ description: "Oracle GoldenGate搭建Oracle到PostgreSQL同步链路的实操步
 
 ​
 
-源库：  oracle(11.2.0.4) 192.168.10.141
+源库：  oracle(11.2.0.4) 192.0.2.10
 
-目标库：pgsql(10.12)     192.168.10.128
+目标库：pgsql(10.12)     192.0.2.11
 
 ogg软件版本:(19.1.0.0.4)
 
@@ -43,7 +43,7 @@ UNIX_GROUP_NAME=oinstall
 
 ./runInstaller -silent -nowait -responseFile /home/oracle/oggcore.rsp
 
-oracle@szgtsp431-or@ecsdb>./runInstaller -silent -nowait -responseFile /home/oracle/oggcore.rsp
+oracle@host1@db1>./runInstaller -silent -nowait -responseFile /home/oracle/oggcore.rsp
 
 Starting Oracle Universal Installer...
 
@@ -51,7 +51,7 @@ Checking Temp space: must be greater than 120 MB.   Actual 32405 MB    Pa
 
 Checking swap space: must be greater than 150 MB.   Actual 2048 MB    Passed
 
-Preparing to launch Oracle Universal Installer from /tmp/OraInstall2020-08-14_08-57-27AM. Please wait ...oracle@szgtsp431-or@ecsdb>You can find the log of this install session at:
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2020-08-14_08-57-27AM. Please wait ...oracle@host1@db1>You can find the log of this install session at:
 
  /oracle/oraInventory/logs/installActions2020-08-14_08-57-27AM.log
 
@@ -63,7 +63,7 @@ Please check '/oracle/oraInventory/logs/silentInstall2020-08-14_08-57-27AM.log' 
 
 2.修改数据库为归档模式
 
-oracle@szgtsp431-or@ecsdb>sqlplus / as sysdba
+oracle@host1@db1>sqlplus / as sysdba
 
 SQL*Plus: Release 11.2.0.4.0 Production on Fri Aug 14 09:06:34 2020
 
@@ -175,7 +175,7 @@ ORDER BY owner,table_name,log_group_name;
 
 选择空闲时段打开所需复制表的附加日志:
 
-oracle@szgtsp431-or@ecsdb>ggsci
+oracle@host1@db1>ggsci
 
 Oracle GoldenGate Command Interpreter for Oracle
 
@@ -187,31 +187,31 @@ Operating system character set identified as US-ASCII.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp431-or) 1> dblogin userid goldengate,password 123456
+GGSCI (host1) 1> dblogin userid goldengate,password <password>
 
 Successfully logged into database.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 2> add trandata ecs.*
+GGSCI (host1 as goldengate@db1) 2> add trandata app1.*
 
-2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table ECS.DEPT.
+2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table APP1.DEPT.
 
-2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table ECS.DEPT.
+2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table APP1.DEPT.
 
-2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table ECS.DEPT.
+2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table APP1.DEPT.
 
-2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table ECS.INFO.
+2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table APP1.INFO.
 
-2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table ECS.INFO.
+2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table APP1.INFO.
 
-2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table ECS.INFO.
+2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table APP1.INFO.
 
-2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table ECS.STUDENT_INFO.
+2020-08-14 09:13:54  INFO    OGG-15132  Logging of supplemental redo data enabled for table APP1.STUDENT_INFO.
 
-2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table ECS.STUDENT_INFO.
+2020-08-14 09:13:54  INFO    OGG-15133  TRANDATA for scheduling columns has been added on table APP1.STUDENT_INFO.
 
-2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table ECS.STUDENT_INFO.
+2020-08-14 09:13:54  INFO    OGG-15135  TRANDATA for instantiation CSN has been added on table APP1.STUDENT_INFO.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 3>
+GGSCI (host1 as goldengate@db1) 3>
 
 查看日志是否添加成功:
 
@@ -231,7 +231,7 @@ no rows selected
 
 7.配置管理进程
 
-oracle@szgtsp431-or@ecsdb>ggsci
+oracle@host1@db1>ggsci
 
 Oracle GoldenGate Command Interpreter for Oracle
 
@@ -243,11 +243,11 @@ Operating system character set identified as US-ASCII.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp431-or) 1> dblogin userid goldengate,password 123456
+GGSCI (host1) 1> dblogin userid goldengate,password <password>
 
 Successfully logged into database.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 2> create subdirs
+GGSCI (host1 as goldengate@db1) 2> create subdirs
 
 Creating subdirectories under current directory /home/oracle
 
@@ -273,7 +273,7 @@ Masterkey wallet files         /oracle/ogg/dirwlt: created.
 
 Dump files                     /oracle/ogg/dirdmp: created.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 3> edit param mgr
+GGSCI (host1 as goldengate@db1) 3> edit param mgr
 
 PORT 7809
 
@@ -289,33 +289,33 @@ LAGINFOMINUTES 30
 
 LAGCRITICALMINUTES 45
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 6>
+GGSCI (host1 as goldengate@db1) 6>
 
 8.配置抽取进程
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 7> add extract extecs, tranlog, threads 1,begin now
+GGSCI (host1 as goldengate@db1) 7> add extract extecs, tranlog, threads 1,begin now
 
 EXTRACT added.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 8> add exttrail ./dirdat/lt, extract extecs
+GGSCI (host1 as goldengate@db1) 8> add exttrail ./dirdat/lt, extract extecs
 
 EXTTRAIL added.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 9> info all
+GGSCI (host1 as goldengate@db1) 9> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-EXTRACT     STOPPED     EXTECS      00:00:00      00:00:38    
+EXTRACT     STOPPED     EXTAPP1      00:00:00      00:00:38    
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 10> edit param  extecs
+GGSCI (host1 as goldengate@db1) 10> edit param  extecs
 
 EXTRACT extecs
 
 SETENV (ORACLE_HOME = "/oracle/db/11.2.0.4")
 
-SETENV (ORACLE_SID = "ecsdb")
+SETENV (ORACLE_SID = "db1")
 
 USERID goldengate, PASSWORD 123456
 
@@ -349,19 +349,19 @@ DDLOPTIONS ADDTRANDATA, REPORT
 
 DDLOPTIONS NOCROSSRENAME, REPORT
 
-TABLE ECS.*;
+TABLE APP1.*;
 
 9.配置投递进程
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 11> add extract deliecs, exttrailsource ./dirdat/lt
+GGSCI (host1 as goldengate@db1) 11> add extract deliecs, exttrailsource ./dirdat/lt
 
 EXTRACT added.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 12> add rmttrail ./dirdat/rt, extract deliecs, megabytes 500
+GGSCI (host1 as goldengate@db1) 12> add rmttrail ./dirdat/rt, extract deliecs, megabytes 500
 
 RMTTRAIL added.
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 13> edit param deliecs
+GGSCI (host1 as goldengate@db1) 13> edit param deliecs
 
 EXTRACT deliecs
 
@@ -369,7 +369,7 @@ PASSTHRU
 
 DYNAMICRESOLUTION
 
-RMTHOST 192.168.10.100, MGRPORT 7809
+RMTHOST 192.0.2.12, MGRPORT 7809
 
 RMTTRAIL ./dirdat/rt
 
@@ -397,25 +397,25 @@ REPORTROLLOVER AT 00:00
 
 STATOPTIONS RESETREPORTSTATS
 
-TABLE ECS.*;     
+TABLE APP1.*;     
 
 10.启动抽取进程
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 20> start extecs
+GGSCI (host1 as goldengate@db1) 20> start extecs
 
 Sending START request to MANAGER ...
 
-EXTRACT EXTECS starting
+EXTRACT EXTAPP1 starting
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 21> info all
+GGSCI (host1 as goldengate@db1) 21> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-EXTRACT     STOPPED     DELIECS     00:00:00      00:06:06    
+EXTRACT     STOPPED     DELIAPP1     00:00:00      00:06:06    
 
-EXTRACT     RUNNING     EXTECS      00:00:00      00:00:01    
+EXTRACT     RUNNING     EXTAPP1      00:00:00      00:00:01    
 
 11.配置目标端ogg软件
 
@@ -423,7 +423,7 @@ EXTRACT     RUNNING     EXTECS      00:00:00      00:00:01
 
 二、配置ogg软件的环境变量
 
-[pgsql@szgtsp428-or ~]$ vi .bash_profile
+[pgsql@host1 ~]$ vi .bash_profile
 
 ## .bash_profile
 
@@ -459,7 +459,7 @@ export ODBCINI=/home/pgsql/odbc.ini
 
 export DD_ODBC_HOME=/data/ogg
 
-[pgsql@szgtsp428-or ~]$ ggsci
+[pgsql@host1 ~]$ ggsci
 
 Oracle GoldenGate Command Interpreter for PostgreSQL
 
@@ -471,11 +471,11 @@ Operating system character set identified as UTF-8.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp428-or) 1>
+GGSCI (host1) 1>
 
 12.目标端创建库及表
 
-ecsdb=# \l
+db1=# \l
 
                                 List of databases
 
@@ -483,7 +483,7 @@ ecsdb=# \l
 
 -----------+----------+----------+-------------+-------------+-------------------
 
- ecsdb     | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
+ db1     | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
 
  postgres  | pgsql    | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
 
@@ -497,7 +497,7 @@ ecsdb=# \l
 
 (4 rows)
 
-ecsdb=# \d
+db1=# \d
 
             List of relations
 
@@ -509,7 +509,7 @@ ecsdb=# \d
 
 (1 row)
 
-ecsdb=# select * from student_info;
+db1=# select * from student_info;
 
  id | name | address 
 
@@ -533,7 +533,7 @@ ecsdb=# select * from student_info;
 
 13.配置目标端管理进程并启动mgr
 
-[pgsql@szgtsp428-or ogg]$ ggsci
+[pgsql@host1 ogg]$ ggsci
 
 Oracle GoldenGate Command Interpreter for PostgreSQL
 
@@ -545,13 +545,13 @@ Operating system character set identified as UTF-8.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp428-or) 1> info all
+GGSCI (host1) 1> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     STOPPED                                           
 
-GGSCI (szgtsp428-or) 2> create subdirs
+GGSCI (host1) 2> create subdirs
 
 Creating subdirectories under current directory /data/ogg
 
@@ -577,31 +577,31 @@ Masterkey wallet files         /data/ogg/dirwlt: created.
 
 Dump files                     /data/ogg/dirdmp: created.
 
-GGSCI (szgtsp428-or) 3> edit param mgr
+GGSCI (host1) 3> edit param mgr
 
 port 7809
 
-GGSCI (szgtsp428-or) 4> info all
+GGSCI (host1) 4> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     STOPPED                                           
 
-GGSCI (szgtsp428-or) 5> start mgr
+GGSCI (host1) 5> start mgr
 
 Manager started.
 
-GGSCI (szgtsp428-or) 7> info all
+GGSCI (host1) 7> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-GGSCI (szgtsp428-or) 8>
+GGSCI (host1) 8>
 
 这个时候在源端启动投递进程  deliecs
 
-oracle@szgtsp431-or@ecsdb>ggsci
+oracle@host1@db1>ggsci
 
 Oracle GoldenGate Command Interpreter for Oracle
 
@@ -613,45 +613,45 @@ Operating system character set identified as US-ASCII.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp431-or) 1> info all
+GGSCI (host1) 1> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-EXTRACT     ABENDED     DELIECS     00:00:00      01:06:41    
+EXTRACT     ABENDED     DELIAPP1     00:00:00      01:06:41    
 
-EXTRACT     RUNNING     EXTECS      00:00:00      00:00:07    
+EXTRACT     RUNNING     EXTAPP1      00:00:00      00:00:07    
 
-GGSCI (szgtsp431-or) 2> start deliecs
+GGSCI (host1) 2> start deliecs
 
 Sending START request to MANAGER ...
 
-EXTRACT DELIECS starting
+EXTRACT DELIAPP1 starting
 
-GGSCI (szgtsp431-or) 3> info all
-
-Program     Status      Group       Lag at Chkpt  Time Since Chkpt
-
-MANAGER     RUNNING                                           
-
-EXTRACT     RUNNING     DELIECS     00:00:00      01:06:55    
-
-EXTRACT     RUNNING     EXTECS      00:00:00      00:00:01      
-
-GGSCI (szgtsp431-or) 4> info all
+GGSCI (host1) 3> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-EXTRACT     RUNNING     DELIECS     00:00:00      00:00:00    
+EXTRACT     RUNNING     DELIAPP1     00:00:00      01:06:55    
 
-EXTRACT     RUNNING     EXTECS      00:00:00      00:00:05    
+EXTRACT     RUNNING     EXTAPP1      00:00:00      00:00:01      
+
+GGSCI (host1) 4> info all
+
+Program     Status      Group       Lag at Chkpt  Time Since Chkpt
+
+MANAGER     RUNNING                                           
+
+EXTRACT     RUNNING     DELIAPP1     00:00:00      00:00:00    
+
+EXTRACT     RUNNING     EXTAPP1      00:00:00      00:00:05    
 
 14.目标端pgsql的参数调整
 
-[pgsql@szgtsp428-or pgsql]$ vi /data/pgsql/postgresql.conf
+[pgsql@host1 pgsql]$ vi /data/pgsql/postgresql.conf
 
 wal_level = logical           #minimal, replica, or logical
 
@@ -667,19 +667,19 @@ track_commit_timestamp=off        #optional, keep the system default
 
 调整参数后重启pgsql
 
-[pgsql@szgtsp428-or pgsql]$ pg_ctl status -D /data/pgsql/ -l /data/pgsql/logfile
+[pgsql@host1 pgsql]$ pg_ctl status -D /data/pgsql/ -l /data/pgsql/logfile
 
 pg_ctl: server is running (PID: 2370)
 
 /usr/local/pgsql/bin/postgres "-D" "/data/pgsql"
 
-[pgsql@szgtsp428-or pgsql]$ pg_ctl stop -D /data/pgsql/ -l /data/pgsql/logfile
+[pgsql@host1 pgsql]$ pg_ctl stop -D /data/pgsql/ -l /data/pgsql/logfile
 
 waiting for server to shut down.... done
 
 server stopped
 
-[pgsql@szgtsp428-or pgsql]$ pg_ctl start -D /data/pgsql/
+[pgsql@host1 pgsql]$ pg_ctl start -D /data/pgsql/
 
 waiting for server to start....2020-08-14 11:00:45.360 CST [2817] LOG:  listening on IPv4 address "0.0.0.0", port 5432
 
@@ -699,7 +699,7 @@ server started
 
 vi odbc.ini
 
-[pgsql@szgtsp428-or ~]$ vi /home/pgsql/odbc.ini
+[pgsql@host1 ~]$ vi /home/pgsql/odbc.ini
 
 [ODBC Data Sources]
 
@@ -721,7 +721,7 @@ Driver=/data/ogg/lib/GGpsql25.so
 
 Description=DataDirect 10.12 PostgreSQL Wire Protocol
 
-Database=ecsdb
+Database=db1
 
 HostName=127.0.0.1
 
@@ -729,13 +729,13 @@ PortNumber=5432
 
 LogonID=postgres
 
-Password=123456
+Password=<password>
 
 16.连接测试
 
-[pgsql@szgtsp428-or ~]$ cd /data/ogg
+[pgsql@host1 ~]$ cd /data/ogg
 
-[pgsql@szgtsp428-or ogg]$ ggsci
+[pgsql@host1 ogg]$ ggsci
 
 Oracle GoldenGate Command Interpreter for PostgreSQL
 
@@ -747,13 +747,13 @@ Operating system character set identified as UTF-8.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp428-or) 1> info all
+GGSCI (host1) 1> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
 MANAGER     RUNNING                                           
 
-GGSCI (szgtsp428-or) 2> dblogin sourcedb pgdsn userid postgres, password postgres
+GGSCI (host1) 2> dblogin sourcedb pgdsn userid postgres, password <password>
 
 2020-08-14 11:35:01  INFO    OGG-03036  Database character set identified as UTF-8. Locale: en_US.UTF-8.
 
@@ -761,13 +761,13 @@ GGSCI (szgtsp428-or) 2> dblogin sourcedb pgdsn userid postgres, password postgre
 
 Successfully logged into database.
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 3>
+GGSCI (host1 as postgres@pgdsn) 3>
 
 17.目标端配置复制进程并启动
 
 添加checkpoint table
 
-[pgsql@szgtsp428-or ogg]$ ggsci
+[pgsql@host1 ogg]$ ggsci
 
 Oracle GoldenGate Command Interpreter for PostgreSQL
 
@@ -779,7 +779,7 @@ Operating system character set identified as UTF-8.
 
 Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
 
-GGSCI (szgtsp428-or) 1> dblogin sourcedb pgdsn userid postgres, password 123456
+GGSCI (host1) 1> dblogin sourcedb pgdsn userid postgres, password <password>
 
 2020-08-14 15:22:52  INFO    OGG-03036  Database character set identified as UTF-8. Locale: en_US.UTF-8.
 
@@ -787,11 +787,11 @@ GGSCI (szgtsp428-or) 1> dblogin sourcedb pgdsn userid postgres, password 123456
 
 Successfully logged into database.
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 2> add checkpointtable public.chkt
+GGSCI (host1 as postgres@pgdsn) 2> add checkpointtable public.chkt
 
 Successfully created checkpoint table public.chkt.
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 4> list table public.*
+GGSCI (host1 as postgres@pgdsn) 4> list table public.*
 
 public.chkt
 
@@ -803,7 +803,7 @@ public.test
 
 Found 4 tables matching list criteria.
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 34> edit param repl
+GGSCI (host1 as postgres@pgdsn) 34> edit param repl
 
 REPLICAT repl
 
@@ -815,23 +815,23 @@ SETENV (ODBCINI="/home/pgsql/odbc.ini")
 
 SETENV (NLS_LANG="AMERICAN_AMERICA.AL32UTF8")
 
-targetdb pgdsn userid postgres, password 123456
+targetdb pgdsn userid postgres, password <password>
 
 DISCARDFILE ./dirrpt/repl.dsc, purge
 
 MAP ecs.student_info, TARGET public.student_info;
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 36> add replicat repl,exttrail ./dirdat/rt,checkpointtable public.chkt
+GGSCI (host1 as postgres@pgdsn) 36> add replicat repl,exttrail ./dirdat/rt,checkpointtable public.chkt
 
 REPLICAT added.
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 38> start repl
+GGSCI (host1 as postgres@pgdsn) 38> start repl
 
 Sending START request to MANAGER ...
 
 REPLICAT REPL starting
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 55> info all
+GGSCI (host1 as postgres@pgdsn) 55> info all
 
 Program     Status      Group       Lag at Chkpt  Time Since Chkpt
 
@@ -843,7 +843,7 @@ REPLICAT    RUNNING     REPL        00:00:00      00:00:0
 
 首先在目标端创建跟源端student_info一致的表结构
 
-ecsdb=# create table student_info (id int primary key,name varchar(100),address varchar(100));
+db1=# create table student_info (id int primary key,name varchar(100),address varchar(100));
 
 CREATE TABLE
 
@@ -851,7 +851,7 @@ CREATE TABLE
 
 在源库配置extinit进程
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 17> edit param extinit
+GGSCI (host1 as goldengate@db1) 17> edit param extinit
 
 EXTRACT extinit
 
@@ -861,19 +861,19 @@ REPORTCOUNT EVERY 30 MINUTES, RATE
 
 DISCARDFILE ./dirrpt/extinit.dsc, APPEND, MEGABYTES 1024
 
-RMTHOST 192.168.10.100,MGRPORT 7809, compress
+RMTHOST 192.0.2.12,MGRPORT 7809, compress
 
 RMTTASK replicat,GROUP replinit
 
 TABLE ecs.student_info;
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 18> ADD EXTRACT extinit, SOURCEISTABLE
+GGSCI (host1 as goldengate@db1) 18> ADD EXTRACT extinit, SOURCEISTABLE
 
 EXTRACT added.
 
 在目标端配置replinit进程
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 28> edit param replinit
+GGSCI (host1 as postgres@pgdsn) 28> edit param replinit
 
 REPLICAT replinit
 
@@ -885,13 +885,13 @@ SOURCEDEFS ./dirdef/student_info.def
 
 Map ecs.student_info,target public.student_info;
 
-GGSCI (szgtsp428-or as postgres@pgdsn) 29>add replicat repinit, SPECIALRUN
+GGSCI (host1 as postgres@pgdsn) 29>add replicat repinit, SPECIALRUN
 
 REPLICAT added.
 
 开启oracle到pg的数据初始化:
 
-GGSCI (szgtsp431-or as goldengate@ecsdb) 9> start extinit
+GGSCI (host1 as goldengate@db1) 9> start extinit
 
 Sending START request to MANAGER ...
 
@@ -937,7 +937,7 @@ SQL> select * from student_info;
 
 目标:
 
-ecsdb=# select * from student_info;
+db1=# select * from student_info;
 
  id | name | address 
 
@@ -999,7 +999,7 @@ SQL> select * from student_info;
 
 查看目标端:
 
-ecsdb=# select * from student_info;
+db1=# select * from student_info;
 
  id | name | address 
 

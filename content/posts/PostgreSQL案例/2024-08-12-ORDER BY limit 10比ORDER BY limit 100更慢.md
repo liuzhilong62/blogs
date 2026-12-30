@@ -120,14 +120,14 @@ limit 10的执行计划明显是不正常，**读了太多的数据才找到符�
 本身预估的代价不高，但是实际上需要扫描非常多的索引行，首先想到是否是统计信息是否准确
 表的统计信息：
 ```
-[postgres@cnsz381785:7169/(rasesql)phmamp][10-30.15:01:26]M=#  select relpages,reltuples::bigint from pg_class where relname='tablelzl1';
+[postgres@host1:7169/(rasesql)db1][10-30.15:01:26]M=#  select relpages,reltuples::bigint from pg_class where relname='tablelzl1';
  relpages | reltuples 
 ----------+-----------
     91172 |   2280874 --count出来差不多
 ```
 字段的统计信息：
 ```
-[phmampopr@cnsz381785:7169/(rasesql)phmamp][10-27.17:08:48]M=>  select * from pg_stats where tablename='tablelzl1' and attname='column2';
+[db1opr@host1:7169/(rasesql)db1][10-27.17:08:48]M=>  select * from pg_stats where tablename='tablelzl1' and attname='column2';
 -[ RECORD 1 ]----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 schemaname             | public
 tablename              | tablelzl1
@@ -146,7 +146,7 @@ elem_count_histogram   | [null]
 ```
 这个column2 applyno20231112刚好就是排第一的most_common_vals，出现预估概率是0.0005，用预估的行2280874*0.0005=1140，与实际的行数1232差不多
 ```
-[postgres@cnsz381785:7169/(rasesql)phmamp][10-30.15:05:28]M=# select count(*) from tablelzl1 where column2 = 'applyno20231112';
+[postgres@host1:7169/(rasesql)db1][10-30.15:05:28]M=# select count(*) from tablelzl1 where column2 = 'applyno20231112';
  count 
 -------
   1232
@@ -211,7 +211,7 @@ limit 10改成limit 100后的执行计划，代价从1522.66升到了15222.69，
 从上面的执行计划分析，pg的执行计划cost看起来不太适应，上层的cost小于内层的cost，不像oracle这样阶梯式的累加计算
 这里做一个oracle和pg的实验，一张表仅存储colname='x'的数据，看下pg和oracle的对cost计算的区别：
 ```
-[postgres@cnsz381785:7169/(rasesql)dbmgr][10-31.14:32:19]M=# explain select * from testlzl where col1='x' limit 1;
+[postgres@host1:7169/(rasesql)dbmgr][10-31.14:32:19]M=# explain select * from testlzl where col1='x' limit 1;
                               QUERY PLAN                               
 -----------------------------------------------------------------------
  Limit  (cost=0.00..0.02 rows=1 width=2)
@@ -219,7 +219,7 @@ limit 10改成limit 100后的执行计划，代价从1522.66升到了15222.69，
          Filter: ((col1)::text = 'x'::text)
 ```
 ```
-[postgres@cnsz381785:7169/(rasesql)dbmgr][10-31.14:32:30]M=# explain select * from testlzl where col1='xx' limit 1;
+[postgres@host1:7169/(rasesql)dbmgr][10-31.14:32:30]M=# explain select * from testlzl where col1='xx' limit 1;
                            QUERY PLAN                            
 -----------------------------------------------------------------
  Limit  (cost=0.00..17747.20 rows=1 width=2)
