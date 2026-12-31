@@ -28,3 +28,24 @@ This blog is where I document my deep dives into PostgreSQL internals, productio
 - Email: [liuzhilong62@outlook.com](mailto:liuzhilong62@outlook.com)
 
 All content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+---
+
+## Follow
+
+### WeChat Official Account
+
+![最后的dba WeChat official account QR](qrcode-official.jpg)
+
+WeChat Official Account: **最后的dba**
+
+### Blog
+
+[lastdba.com](https://lastdba.com/)
+
+### WeChat Group
+
+{{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID WeChat group QR" width="360" >}}
+
+WeChat group: **AI-Native ACID**  
+QR code valid until January 8; replace when expired.

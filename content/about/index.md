@@ -16,7 +16,7 @@ showReadingTime: false
 - **论文解读** — 数据库领域论文精读
 - **读书笔记** — 技术书籍阅读总结
 
-📡 微信公众号：**最后的DBA**
+📡 微信公众号：**最后的dba**
 
 可以在以下平台找到我：
 - GitHub: [liuzhilong62](https://github.com/liuzhilong62)
@@ -24,3 +24,22 @@ showReadingTime: false
 - 墨天轮: [liuzhilong62](https://www.modb.pro/u/4587)
 - X: [@liuzhilong62](https://x.com/liuzhilong62)
 - LinkedIn: [zhilong-liu](https://www.linkedin.com/in/zhilong-liu-141838136)
+
+---
+
+## 关注
+
+### 微信公众号
+
+![最后的dba 公众号二维码](qrcode-official.jpg)
+
+### 博客
+
+[lastdba.com](https://lastdba.com/)
+
+### 微信群
+
+{{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID 微信群二维码" width="360" >}}
+
+微信群：**AI-Native ACID**  
+二维码有效期至1月8日，过期后换图。
