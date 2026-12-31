@@ -9,9 +9,9 @@ draft: true
 
 ## 微信公众号
 
-![最后的DBA 公众号二维码](qrcode-official.jpg)
+![最后的dba 公众号二维码](qrcode-official.jpg)
 
-微信公众号：**最后的DBA**
+微信公众号：**最后的dba**
 
 ## 博客
 
@@ -19,4 +19,7 @@ draft: true
 
 ## 微信群
 
-微信群二维码待补：把二维码图片放到本页同目录，命名为 `wechat-group-qr.jpg`。
+{{< figure src="wechat-group-qr.webp" alt="AI-Native ACID 微信群二维码" width="360" >}}
+
+微信群：**AI-Native ACID**  
+二维码有效期至1月8日，过期后换图。
