@@ -29,17 +29,17 @@ showReadingTime: false
 
 ## 关注
 
-### 微信公众号
-
-{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba 公众号二维码" width="258" >}}
-
-### 博客
+### ①博客
 
 [lastdba.com](https://lastdba.com/)
 
-### 微信群
+### ②微信群
 
 {{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID 微信群二维码" width="360" >}}
 
 微信群：**AI-Native ACID**  
 二维码有效期至1月8日，过期后换图。
+
+### ③公众号
+
+{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba 公众号二维码" width="258" >}}

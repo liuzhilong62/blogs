@@ -33,19 +33,19 @@ All content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/lice
 
 ## Follow
 
-### WeChat Official Account
-
-{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba WeChat official account QR" width="258" >}}
-
-WeChat Official Account: **最后的dba**
-
-### Blog
+### ① Blog
 
 [lastdba.com](https://lastdba.com/)
 
-### WeChat Group
+### ② WeChat Group
 
 {{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID WeChat group QR" width="360" >}}
 
 WeChat group: **AI-Native ACID**  
 QR code valid until January 8; replace when expired.
+
+### ③ WeChat Official Account
+
+{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba WeChat official account QR" width="258" >}}
+
+WeChat Official Account: **最后的dba**
