@@ -1,5 +1,5 @@
 ---
-title: "安全演习：用我的Agent攻破我的小破ECS PG。"
+title: "安全演习：用我的Agent攻破我的小破ECS PG"
 slug: "agent-pg-security-test"
 date: 2027-01-01T03:28:01+08:00
 draft: false
