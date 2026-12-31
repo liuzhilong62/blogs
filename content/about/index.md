@@ -31,7 +31,7 @@ showReadingTime: false
 
 ### 微信公众号
 
-![最后的dba 公众号二维码](qrcode-official.jpg)
+{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba 公众号二维码" width="258" >}}
 
 ### 博客
 

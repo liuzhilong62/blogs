@@ -35,7 +35,7 @@ All content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/lice
 
 ### WeChat Official Account
 
-![最后的dba WeChat official account QR](qrcode-official.jpg)
+{{< figure default="true" src="qrcode-official.jpg" alt="最后的dba WeChat official account QR" width="258" >}}
 
 WeChat Official Account: **最后的dba**
 
