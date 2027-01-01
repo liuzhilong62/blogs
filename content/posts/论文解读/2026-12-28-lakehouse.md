@@ -59,3 +59,4 @@ Parquet负责把数据存成大家能读的文件，事务元数据决定某个�
 
 [^1]: https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
 [^2]: https://doi.org/10.14778/3415478.3415560
+[^3]: https://lastdba.com/2026/12/28/lakebase/
