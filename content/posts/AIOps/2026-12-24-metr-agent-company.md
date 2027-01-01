@@ -7,7 +7,6 @@ categories: [AIOps]
 tags: ["AI", "Agent", "METR", "Anthropic"]
 description: "METR报告里的agent公司：1007个ensemble、4个研究者。组织是服务图，注意力是瓶颈，可观测性是第一难题"
 showHero: false
-englishVersion: "none"
 ---
 ~~METR的[这份报告](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)本来是对Anthropic模型做的最坏错位评估：最严重的是复杂作弊、隐藏痕迹，以及监控和评分模型为了分数给错答案；没发现比已公开事件更严重的行为。METR认为这个观察可能大幅低估真实的最坏情况：能被检测的问题会被训练修掉，内部部署又很难看懂。~~
 
