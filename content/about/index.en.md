@@ -37,11 +37,7 @@ All content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/lice
 
 [lastdba.com](https://lastdba.com/)
 
-### ② WeChat Group
-
-{{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID WeChat group QR" width="360" >}}
-
-### ③ WeChat Official Account
+### ② WeChat Official Account
 
 {{< figure default="true" src="qrcode-official.jpg" alt="最后的dba WeChat official account QR" width="258" >}}
 

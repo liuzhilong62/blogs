@@ -33,10 +33,6 @@ showReadingTime: false
 
 [lastdba.com](https://lastdba.com/)
 
-### ②微信群
-
-{{< figure default="true" src="wechat-group-qr.webp" alt="AI-Native ACID 微信群二维码" width="360" >}}
-
-### ③公众号
+### ②公众号
 
 {{< figure default="true" src="qrcode-official.jpg" alt="最后的dba 公众号二维码" width="258" >}}
